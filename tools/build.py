@@ -72,6 +72,8 @@ dl.glossary dt{font-family:var(--body);text-transform:none;letter-spacing:0;font
   table.data td::before{content:attr(data-label);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 }
 .bar-row{display:flex;align-items:center;gap:10px;min-width:160px}
+a.report{font-size:12.5px;color:var(--muted);text-decoration:none;white-space:nowrap;margin-left:6px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+a.report:hover,a.report:focus-visible{color:var(--ink);border-color:var(--muted)}
 .fp{position:relative;margin-top:18px;--fp-1:#2a78d6;--fp-2:#eb6834;--fp-3:#1baf7a}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .fp{--fp-1:#3987e5;--fp-2:#d95926;--fp-3:#199e70}}
 :root[data-theme="dark"] .fp{--fp-1:#3987e5;--fp-2:#d95926;--fp-3:#199e70}
@@ -196,7 +198,7 @@ def shell(fname, title, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -290,7 +292,18 @@ NEWSLETTER = """    <section id="newsletter">
 pages = {}
 
 # ---------- Home ----------
+def report_link(text):
+    """Small link that opens a GitHub issue prefilled with the item being reported."""
+    import urllib.parse as _up
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text)).strip()
+    title = "Correction: " + (plain[:70] + "…" if len(plain) > 70 else plain)
+    body = f"Item: {plain}\n\nWhat is wrong:\n\nCorrect information, with a source link if you have one:\n"
+    url = "https://github.com/Moqri-Lab/APOE4.science/issues/new?" + _up.urlencode({"title": title, "body": body})
+    return f'<a class="report" href="{url}" aria-label="Report a correction to this update">Report a correction</a>'
+
+
 UPDATES = [  # newest first; the home page shows the latest six
+    ("Nov 2026", '<a href="trials.html#trial-preventron">PrevenTRON</a> (trontinemab, 1,600 people) added to Trials; <a href="drugs.html">Drugs</a> updated: lecanemab’s autoinjector can now be used from the start of treatment in the US.'),
     ("Nov 2026", '<a href="trials.html#trial-orion-e4">ORION-E4</a> added: a second Phase 3 trial of oral valiltramiprosate, in about 550 ε4/ε4 adults with mild cognitive impairment.'),
     ("Nov 2026", 'First interactive figure: <a href="gene.html#fig-belloy">risk by APOE genotype and ancestry</a>, redrawn from the source data of Belloy et al. 2023, with women/men views and a downloadable CSV.'),
     ("Nov 2026", 'New: <a href="trials.html#trial-alzevit">ALZEVIT</a>, a 50,000-person APOE study in France; two 2026 papers on how ε4 damages brain blood vessels in <a href="papers.html">Papers</a>; APOLLOE4 status updated.'),
@@ -336,7 +349,7 @@ pages["index.html"] = f"""    <div class="hero">
         <h2>What’s new</h2>
       </div>
       <ul class="refs">
-""" + "\n".join(f'        <li><span class="asof">{d}</span> · {t}</li>' for d, t in UPDATES[:6]) + """
+""" + "\n".join(f'        <li><span class="asof">{d}</span> · {t} {report_link(t)}</li>' for d, t in UPDATES[:6]) + """
       </ul>
     </section>
 """ + NEWSLETTER
@@ -786,6 +799,8 @@ trials = [
      pill("stop", "No benefit") + " Rich natural-history data on ε4/ε4, including small bleeds over time. <a class=\"cite\" href=\"https://doi.org/10.1056/NEJMoa2305032\" title=\"Results\" aria-label=\"Source: Results\">↗</a>", "https://clinicaltrials.gov/study/NCT02008357"),
     ("TRAILBLAZER-ALZ 3", "Donanemab (Eli Lilly)", "Preclinical Alzheimer’s (cognitively unimpaired with Alzheimer’s pathology)",
      pill("run", "Fully enrolled") + " Primary completion expected November 2027. <a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12439032/\" title=\"Baseline data\" aria-label=\"Source: Baseline data\">↗</a>", "https://clinicaltrials.gov/study/NCT05026866"),
+    ("PrevenTRON", "Trontinemab (Roche)", "Cognitively unimpaired adults aged 55–80 with raised blood p-tau217 (Phase 3)",
+     pill("recruit", "Recruiting") + " Started October 2026; measures time to first symptoms. Trontinemab reaches the brain via a transferrin-receptor shuttle; early trials reported low ARIA rates.", "https://clinicaltrials.gov/study/NCT07717411"),
     ("AHEAD 3-45", "Lecanemab (Eisai)", "Preclinical Alzheimer’s (amyloid without symptoms)",
      pill("run", "Fully enrolled") + " Primary completion expected December 2028.", "https://clinicaltrials.gov/study/NCT04468659"),
     ("HT-4253", "HT-4253, oral LRRK2 inhibitor (Halia Therapeutics)", "Biomarker-positive ε4 carriers, prevention (Phase 2a)",
@@ -797,11 +812,11 @@ trials = [
     ("Harvard Alzheimer’s Risk Study", "None; one extra 10 mL blood sample", "Adults 60+ with known APOE genotype enrolled in the Mass General Brigham APOE Study",
      pill("recruit", "Open") + " Measures blood phosphorylated tau by APOE genotype to clarify when Alzheimer’s changes begin.", "https://rally.massgeneralbrigham.org/study/FTeDisxU8VR"),
 ]
-TRIAL_ASOF = {'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
+TRIAL_ASOF = {'PrevenTRON': 'Nov 2026', 'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
 TRIAL_GROUPS = [  # ordered: ongoing first, then most recent results first
     ("Drug trials run only in ε4 carriers", ["HT-4253", "ORION-E4", "APOLLOE4", "LX1001", "Generation Study 1", "Generation Study 2"]),
     ("Observational studies in people with known APOE genotype", ["ALZEVIT", "Harvard Alzheimer’s Risk Study", "Mass General Brigham APOE Study"]),
-    ("Major trials that report results by genotype", ["TRAILBLAZER-ALZ 3", "AHEAD 3-45", "TRAILBLAZER-ALZ 6", "TRAILBLAZER-ALZ 2", "Clarity AD", "A4 Study"]),
+    ("Major trials that report results by genotype", ["PrevenTRON", "TRAILBLAZER-ALZ 3", "AHEAD 3-45", "TRAILBLAZER-ALZ 6", "TRAILBLAZER-ALZ 2", "Clarity AD", "A4 Study"]),
 ]
 TRIAL_BY_NAME = {t[0]: t for t in trials}
 
@@ -817,6 +832,7 @@ TRIAL_N = {
     "TRAILBLAZER-ALZ 2": "1,736 randomized",
     "TRAILBLAZER-ALZ 6": "843 in the reported analysis (1,175 enrolled overall)",
     "TRAILBLAZER-ALZ 3": "About 3,000 enrolled",
+    "PrevenTRON": "1,600 planned",
     "AHEAD 3-45": "About 1,400 enrolled",
     "A4 Study": "1,169 randomized",
     "ALZEVIT": "Up to 50,000 planned",
@@ -836,6 +852,7 @@ TRIAL_E44 = {
     "TRAILBLAZER-ALZ 2": "Not reported",
     "TRAILBLAZER-ALZ 6": "Not reported",
     "TRAILBLAZER-ALZ 3": "Not reported",
+    "PrevenTRON": "Not yet reported",
     "AHEAD 3-45": "Not reported",
     "A4 Study": "Not reported",
     "ALZEVIT": "About 750 planned for detailed follow-up",
@@ -925,7 +942,7 @@ pages["trials.html"] = head("Clinical trials and studies", "Trials and studies i
 # ---------- Drugs ----------
 drugs = [
     ("Approved for early Alzheimer’s", [
-        ("<a href=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975\">Lecanemab (Leqembi)</a><span class=\"maker\">Eisai and Biogen</span>", "Anti-amyloid antibody; IV, with a weekly under-the-skin autoinjector (Leqembi Iqlik) approved in the US in 2025 for maintenance after 18 months",
+        ("<a href=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975\">Lecanemab (Leqembi)</a><span class=\"maker\">Eisai and Biogen</span>", "Anti-amyloid antibody; IV, or a weekly under-the-skin autoinjector (Leqembi Iqlik) that in the US can be used from the start of treatment (approved July 2026) and for maintenance after 18 months <a class=\"cite\" href=\"https://www.alz.org/news/2026/alzheimers-association-welcomes-fda-approval-leqembi-subcutaneous-starter-dose\" title=\"FDA approval of starting dose\" aria-label=\"Source: FDA approval of starting dose\">↗</a>",
          "Higher risk of ARIA, including symptomatic and serious ARIA, in ε4/ε4. In the US, a boxed warning applies and APOE testing is advised before treatment; patients who decline testing can still be treated. In the EU (April 2025), approved only for people who are not ε4 homozygotes. <a class=\"cite\" href=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975\" title=\"US prescribing label\" aria-label=\"Source: US prescribing label\">↗</a> <a class=\"cite\" href=\"https://www.alzheimer-europe.org/news/alzheimer-europe-welcomes-news-european-commission-has-authorised-lecanemab-treatment-early\" title=\"EU authorisation\" aria-label=\"Source: EU authorisation\">↗</a>"),
         ("<a href=\"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=kisunla\">Donanemab (Kisunla)</a><span class=\"maker\">Eli Lilly</span>", "Anti-amyloid antibody, IV",
          "Higher risk of ARIA in ε4/ε4. In the US, a boxed warning applies, APOE testing is advised before treatment, and extra vigilance for ARIA is advised in the first 24 weeks. The FDA approved a slower dose titration that lowered ARIA-E, most in ε4/ε4 (TRAILBLAZER-ALZ 6). In the EU (September 2025), approved only for people who are not ε4 homozygotes. <a class=\"cite\" href=\"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=kisunla\" title=\"US prescribing label\" aria-label=\"Source: US prescribing label\">↗</a> <a class=\"cite\" href=\"https://doi.org/10.1002/alz.70062\" title=\"TRAILBLAZER-ALZ 6 results\" aria-label=\"Source: TRAILBLAZER-ALZ 6 results\">↗</a> <a class=\"cite\" href=\"https://investor.lilly.com/node/52961\" title=\"EU authorisation\" aria-label=\"Source: EU authorisation\">↗</a>"),
@@ -1044,6 +1061,7 @@ REFS = {
     "https://www.vidal.fr/actualites/38293-lancement-du-recrutement-de-50-000-volontaires-en-france-pour-une-etude-sur-la-prevention-de-la-maladie-d-alzheimer.html": "VIDAL. Lancement du recrutement de 50 000 volontaires en France pour une étude sur la prévention de la maladie d’Alzheimer (ALZEVIT). 2026.",
     "https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi": "Therapeutic Goods Administration. TGA approves registration of lecanemab (LEQEMBI). September 2025.",
     "https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early": "Eli Lilly and Company. Lilly’s Kisunla (donanemab-azbt) approved by the FDA for the treatment of early symptomatic Alzheimer’s disease. Press release, July 2024.",
+    "https://www.alz.org/news/2026/alzheimers-association-welcomes-fda-approval-leqembi-subcutaneous-starter-dose": "Alzheimer’s Association. Alzheimer’s Association welcomes FDA approval of Leqembi subcutaneous starter dose. July 2026.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/": "Efficacy and safety of oral valiltramiprosate in APOE4/4 homozygotes with early AD: topline results from the APOLLOE4 Phase 3 trial. 2025.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12739747/": "Topline results from Phase 1/2 AAV gene therapy (LX1001) in APOE4/4 homozygotes with Alzheimer’s disease. 2025.",
     "https://doi.org/10.1172/JCI96429": "Liao F, et al. Targeting of nonlipidated, aggregated apoE with antibodies inhibits amyloid accumulation. <i>Journal of Clinical Investigation</i> 2018.",
@@ -1100,7 +1118,7 @@ ENTITY_LINKS = [  # term (matched case-insensitively, whole word), internal targ
     ("Generation Study 1", "trials.html#trial-generation-study-1"), ("Generation Study 2", "trials.html#trial-generation-study-2"),
     ("TRAILBLAZER-ALZ 2", "trials.html#trial-trailblazer-alz-2"), ("TRAILBLAZER-ALZ 3", "trials.html#trial-trailblazer-alz-3"),
     ("TRAILBLAZER-ALZ 6", "trials.html#trial-trailblazer-alz-6"), ("AHEAD 3-45", "trials.html#trial-ahead-3-45"),
-    ("Clarity AD", "trials.html#trial-clarity-ad"), ("ORION-E4", "trials.html#trial-orion-e4"), ("APOLLOE4", "trials.html#trial-apolloe4"), ("ALZEVIT", "trials.html#trial-alzevit"), ("A4 Study", "trials.html#trial-a4-study"),
+    ("Clarity AD", "trials.html#trial-clarity-ad"), ("ORION-E4", "trials.html#trial-orion-e4"), ("PrevenTRON", "trials.html#trial-preventron"), ("APOLLOE4", "trials.html#trial-apolloe4"), ("ALZEVIT", "trials.html#trial-alzevit"), ("A4 Study", "trials.html#trial-a4-study"),
     ("LX1001", "trials.html#trial-lx1001"), ("HT-4253", "trials.html#trial-ht-4253"),
     ("lecanemab", "drugs.html#drug-lecanemab"), ("donanemab", "drugs.html#drug-donanemab"),
     ("valiltramiprosate", "drugs.html#drug-valiltramiprosate"), ("aducanumab", "drugs.html#drug-aducanumab"),
