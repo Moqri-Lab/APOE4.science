@@ -785,7 +785,7 @@ trials = [
     ("A4 Study", "Solanezumab (Eli Lilly)", "Cognitively unimpaired with elevated amyloid",
      pill("stop", "No benefit") + " Rich natural-history data on ε4/ε4, including small bleeds over time. <a class=\"cite\" href=\"https://doi.org/10.1056/NEJMoa2305032\" title=\"Results\" aria-label=\"Source: Results\">↗</a>", "https://clinicaltrials.gov/study/NCT02008357"),
     ("TRAILBLAZER-ALZ 3", "Donanemab (Eli Lilly)", "Preclinical Alzheimer’s (cognitively unimpaired with Alzheimer’s pathology)",
-     pill("run", "Fully enrolled") + " Primary completion expected October 2027. <a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12439032/\" title=\"Baseline data\" aria-label=\"Source: Baseline data\">↗</a>", "https://clinicaltrials.gov/study/NCT05026866"),
+     pill("run", "Fully enrolled") + " Primary completion expected November 2027. <a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12439032/\" title=\"Baseline data\" aria-label=\"Source: Baseline data\">↗</a>", "https://clinicaltrials.gov/study/NCT05026866"),
     ("AHEAD 3-45", "Lecanemab (Eisai)", "Preclinical Alzheimer’s (amyloid without symptoms)",
      pill("run", "Fully enrolled") + " Primary completion expected December 2028.", "https://clinicaltrials.gov/study/NCT04468659"),
     ("HT-4253", "HT-4253, oral LRRK2 inhibitor (Halia Therapeutics)", "Biomarker-positive ε4 carriers, prevention (Phase 2a)",
@@ -797,7 +797,7 @@ trials = [
     ("Harvard Alzheimer’s Risk Study", "None; one extra 10 mL blood sample", "Adults 60+ with known APOE genotype enrolled in the Mass General Brigham APOE Study",
      pill("recruit", "Open") + " Measures blood phosphorylated tau by APOE genotype to clarify when Alzheimer’s changes begin.", "https://rally.massgeneralbrigham.org/study/FTeDisxU8VR"),
 ]
-TRIAL_ASOF = {'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Jan 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
+TRIAL_ASOF = {'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
 TRIAL_GROUPS = [  # ordered: ongoing first, then most recent results first
     ("Drug trials run only in ε4 carriers", ["HT-4253", "ORION-E4", "APOLLOE4", "LX1001", "Generation Study 1", "Generation Study 2"]),
     ("Observational studies in people with known APOE genotype", ["ALZEVIT", "Harvard Alzheimer’s Risk Study", "Mass General Brigham APOE Study"]),
@@ -815,7 +815,7 @@ TRIAL_N = {
     "HT-4253": "112 planned",
     "Clarity AD": "1,795 randomized",
     "TRAILBLAZER-ALZ 2": "1,736 randomized",
-    "TRAILBLAZER-ALZ 6": "843 randomized",
+    "TRAILBLAZER-ALZ 6": "843 in the reported analysis (1,175 enrolled overall)",
     "TRAILBLAZER-ALZ 3": "About 3,000 enrolled",
     "AHEAD 3-45": "About 1,400 enrolled",
     "A4 Study": "1,169 randomized",
@@ -998,7 +998,7 @@ body += """    <div class="group" id="access">
             <tr><td data-label="Region">Japan, China</td><td data-label="Lecanemab">Approved (no genotype restriction reported)</td><td data-label="Donanemab">Approved</td></tr>
             <tr><td data-label="Region">EU</td><td data-label="Lecanemab">Not approved for ε4/ε4</td><td data-label="Donanemab">Not approved for ε4/ε4</td></tr>
             <tr><td data-label="Region">UK</td><td data-label="Lecanemab">Not approved for ε4/ε4</td><td data-label="Donanemab">Not approved for ε4/ε4</td></tr>
-            <tr><td data-label="Region">Australia</td><td data-label="Lecanemab">Not approved for anyone</td><td data-label="Donanemab">Not approved for ε4/ε4</td></tr>
+            <tr><td data-label="Region">Australia</td><td data-label="Lecanemab">Not approved for ε4/ε4 (approved September 2025 for others)""" + cite("https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi", "TGA") + """</td><td data-label="Donanemab">Not approved for ε4/ε4</td></tr>
           </tbody>
         </table>
       </div>
@@ -1008,7 +1008,7 @@ body += """    <div class="group" id="access">
       <h2>Cost in the US</h2>
       <ul class="measures prose">
         <li><b>Lecanemab:</b> about $26,500 a year by IV; the weekly autoinjector for maintenance is about $19,500 a year. """ + cite("https://www.cbsnews.com/news/leqembi-price-insurance-medicare-coverage-heres-how-it-works", "CBS News") + """</li>
-        <li><b>Donanemab:</b> about $12,500 for 6 months up to about $48,900 for 18 months, since treatment can stop once amyloid clears. """ + cite("https://beingpatient.com/?p=122644", "Being Patient") + """</li>
+        <li><b>Donanemab:</b> about $12,500 for 6 months, $32,000 for 12 months or $48,700 for 18 months at list price, since treatment can stop once amyloid clears. """ + cite("https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early", "Eli Lilly") + cite("https://beingpatient.com/?p=122644", "Being Patient") + """</li>
         <li><b>Medicare:</b> covered under Part B with 20% coinsurance and no annual out-of-pocket cap, over $5,000 a year for lecanemab at list price. Amyloid testing and repeated MRI scans add to the cost, more so for ε4/ε4. """ + cite("https://www.kff.org/policy-watch/new-alzheimers-drugs-spark-hope-for-patients-and-cost-concerns-for-medicare/", "KFF") + """</li>
       </ul>
     </div>
@@ -1042,6 +1042,8 @@ REFS = {
     "https://clinicaltrials.gov/study/NCT05738486": "TRAILBLAZER-ALZ 6 (donanemab dosing regimens). ClinicalTrials.gov NCT05738486.",
     "https://doi.org/10.1002/alz.70062": "Modified titration of donanemab reduces ARIA risk and maintains amyloid reduction (TRAILBLAZER-ALZ 6). <i>Alzheimer’s &amp; Dementia</i> 2025.",
     "https://www.vidal.fr/actualites/38293-lancement-du-recrutement-de-50-000-volontaires-en-france-pour-une-etude-sur-la-prevention-de-la-maladie-d-alzheimer.html": "VIDAL. Lancement du recrutement de 50 000 volontaires en France pour une étude sur la prévention de la maladie d’Alzheimer (ALZEVIT). 2026.",
+    "https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi": "Therapeutic Goods Administration. TGA approves registration of lecanemab (LEQEMBI). September 2025.",
+    "https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early": "Eli Lilly and Company. Lilly’s Kisunla (donanemab-azbt) approved by the FDA for the treatment of early symptomatic Alzheimer’s disease. Press release, July 2024.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/": "Efficacy and safety of oral valiltramiprosate in APOE4/4 homozygotes with early AD: topline results from the APOLLOE4 Phase 3 trial. 2025.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12739747/": "Topline results from Phase 1/2 AAV gene therapy (LX1001) in APOE4/4 homozygotes with Alzheimer’s disease. 2025.",
     "https://doi.org/10.1172/JCI96429": "Liao F, et al. Targeting of nonlipidated, aggregated apoE with antibodies inhibits amyloid accumulation. <i>Journal of Clinical Investigation</i> 2018.",
