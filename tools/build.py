@@ -303,6 +303,7 @@ def report_link(text):
 
 
 UPDATES = [  # newest first; the home page shows the latest six
+    ("Nov 2026", '<a href="drugs.html">Drugs</a>: how Medicare plans renew each year, and why people on anti-amyloid treatment should check their plan’s yearly changes.'),
     ("Nov 2026", '<a href="trials.html#trial-preventron">PrevenTRON</a> (trontinemab, 1,600 people) added to Trials; <a href="drugs.html">Drugs</a> updated: lecanemab’s autoinjector can now be used from the start of treatment in the US.'),
     ("Nov 2026", '<a href="trials.html#trial-orion-e4">ORION-E4</a> added: a second Phase 3 trial of oral valiltramiprosate, in about 550 ε4/ε4 adults with mild cognitive impairment.'),
     ("Nov 2026", 'First interactive figure: <a href="gene.html#fig-belloy">risk by APOE genotype and ancestry</a>, redrawn from the source data of Belloy et al. 2023, with women/men views and a downloadable CSV.'),
@@ -1027,6 +1028,7 @@ body += """    <div class="group" id="access">
         <li><b>Lecanemab:</b> about $26,500 a year by IV; the weekly autoinjector for maintenance is about $19,500 a year. """ + cite("https://www.cbsnews.com/news/leqembi-price-insurance-medicare-coverage-heres-how-it-works", "CBS News") + """</li>
         <li><b>Donanemab:</b> about $12,500 for 6 months, $32,000 for 12 months or $48,700 for 18 months at list price, since treatment can stop once amyloid clears. """ + cite("https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early", "Eli Lilly") + cite("https://beingpatient.com/?p=122644", "Being Patient") + """</li>
         <li><b>Medicare:</b> covered under Part B with 20% coinsurance and no annual out-of-pocket cap, over $5,000 a year for lecanemab at list price. Amyloid testing and repeated MRI scans add to the cost, more so for ε4/ε4. """ + cite("https://www.kff.org/policy-watch/new-alzheimers-drugs-spark-hope-for-patients-and-cost-concerns-for-medicare/", "KFF") + """</li>
+        <li><b>Medicare plans renew automatically, but can change:</b> Original Medicare (Parts A and B) needs no renewal. Medicare Advantage and Part D drug plans roll over each year, but can change their costs, covered drugs and in-network doctors, infusion centres and MRI providers. Each plan sends an Annual Notice of Change by 30 September; plans can be switched during Open Enrollment, 15 October to 7 December, and Advantage members can also switch from 1 January to 31 March. """ + cite("https://www.aarp.org/medicare/do-i-reenroll-each-year-into-my-part-d-plan/", "AARP") + """</li>
       </ul>
     </div>
 """
@@ -1062,6 +1064,7 @@ REFS = {
     "https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi": "Therapeutic Goods Administration. TGA approves registration of lecanemab (LEQEMBI). September 2025.",
     "https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early": "Eli Lilly and Company. Lilly’s Kisunla (donanemab-azbt) approved by the FDA for the treatment of early symptomatic Alzheimer’s disease. Press release, July 2024.",
     "https://www.alz.org/news/2026/alzheimers-association-welcomes-fda-approval-leqembi-subcutaneous-starter-dose": "Alzheimer’s Association. Alzheimer’s Association welcomes FDA approval of Leqembi subcutaneous starter dose. July 2026.",
+    "https://www.aarp.org/medicare/do-i-reenroll-each-year-into-my-part-d-plan/": "AARP. Do I reenroll each year into my Part D plan? AARP Medicare Resource Center.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/": "Efficacy and safety of oral valiltramiprosate in APOE4/4 homozygotes with early AD: topline results from the APOLLOE4 Phase 3 trial. 2025.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12739747/": "Topline results from Phase 1/2 AAV gene therapy (LX1001) in APOE4/4 homozygotes with Alzheimer’s disease. 2025.",
     "https://doi.org/10.1172/JCI96429": "Liao F, et al. Targeting of nonlipidated, aggregated apoE with antibodies inhibits amyloid accumulation. <i>Journal of Clinical Investigation</i> 2018.",
