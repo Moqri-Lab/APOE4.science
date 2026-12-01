@@ -303,6 +303,7 @@ def report_link(text):
 
 
 UPDATES = [  # newest first; the home page shows the latest six
+    ("Dec 2026", '<a href="trials.html#trial-wellderlybrain">WellderlyBrain</a>, a 1,200-person lifestyle coaching study in ε4 carriers, added to Trials; <a href="drugs.html">Drugs</a>: the first APOE-lowering drug, Roche’s RO7812653, is in a Phase 1 trial.'),
     ("Nov 2026", '<a href="trials.html#trial-preventron">PrevenTRON</a> (trontinemab, 1,600 people) added to Trials; <a href="drugs.html">Drugs</a> updated: lecanemab’s autoinjector can now be used from the start of treatment in the US.'),
     ("Nov 2026", '<a href="trials.html#trial-orion-e4">ORION-E4</a> added: a second Phase 3 trial of oral valiltramiprosate, in about 550 ε4/ε4 adults with mild cognitive impairment.'),
     ("Nov 2026", 'First interactive figure: <a href="gene.html#fig-belloy">risk by APOE genotype and ancestry</a>, redrawn from the source data of Belloy et al. 2023, with women/men views and a downloadable CSV.'),
@@ -774,6 +775,8 @@ def pill(kind, text):
     return f'<span class="pill {kind}">{text}</span>'
 
 trials = [
+    ("WellderlyBrain", "Digital lifestyle coaching: 16 virtual sessions with a wellness coach over a year (Scripps Research)", "ε4 carriers aged 60–80 in the US, invited from 23andMe research participants",
+     pill("recruit", "Enrolling by invitation") + " Started August 2026; home finger-prick blood tests at three time points; completion expected August 2028.", "https://clinicaltrials.gov/study/NCT07646054"),
     ("ORION-E4", "Valiltramiprosate (ALZ-801), oral (Alzheon)", "ε4/ε4 with mild cognitive impairment (Phase 3)",
      pill("run", "Launched") + " Announced November 2026 to confirm the benefit seen in the MCI subgroup of APOLLOE4: 265 mg twice daily or placebo for 78 weeks, at about 150 sites in about 12 countries. Not yet listed on ClinicalTrials.gov.",
      "https://www.biospace.com/press-releases/alzheon-highlights-orion-e4-phase-3-trial-launch-for-oral-valiltramiprosate-alz-801-and-expansion-of-its-oral-anti-amyloid-aggregation-inhibitor-portfolio-at-ctad-2026-conference-in-boston-november-16-19"),
@@ -812,9 +815,10 @@ trials = [
     ("Harvard Alzheimer’s Risk Study", "None; one extra 10 mL blood sample", "Adults 60+ with known APOE genotype enrolled in the Mass General Brigham APOE Study",
      pill("recruit", "Open") + " Measures blood phosphorylated tau by APOE genotype to clarify when Alzheimer’s changes begin.", "https://rally.massgeneralbrigham.org/study/FTeDisxU8VR"),
 ]
-TRIAL_ASOF = {'PrevenTRON': 'Nov 2026', 'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
+TRIAL_ASOF = {'WellderlyBrain': 'Dec 2026', 'PrevenTRON': 'Nov 2026', 'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
 TRIAL_GROUPS = [  # ordered: ongoing first, then most recent results first
     ("Drug trials run only in ε4 carriers", ["HT-4253", "ORION-E4", "APOLLOE4", "LX1001", "Generation Study 1", "Generation Study 2"]),
+    ("Lifestyle studies run only in ε4 carriers", ["WellderlyBrain"]),
     ("Observational studies in people with known APOE genotype", ["ALZEVIT", "Harvard Alzheimer’s Risk Study", "Mass General Brigham APOE Study"]),
     ("Major trials that report results by genotype", ["PrevenTRON", "TRAILBLAZER-ALZ 3", "AHEAD 3-45", "TRAILBLAZER-ALZ 6", "TRAILBLAZER-ALZ 2", "Clarity AD", "A4 Study"]),
 ]
@@ -835,6 +839,7 @@ TRIAL_N = {
     "PrevenTRON": "1,600 planned",
     "AHEAD 3-45": "About 1,400 enrolled",
     "A4 Study": "1,169 randomized",
+    "WellderlyBrain": "1,200 planned",
     "ALZEVIT": "Up to 50,000 planned",
     "Mass General Brigham APOE Study": "Not stated",
     "Harvard Alzheimer’s Risk Study": "Not stated",
@@ -855,6 +860,7 @@ TRIAL_E44 = {
     "PrevenTRON": "Not yet reported",
     "AHEAD 3-45": "Not reported",
     "A4 Study": "Not reported",
+    "WellderlyBrain": "Some (ε4 carriers; count not stated)",
     "ALZEVIT": "About 750 planned for detailed follow-up",
     "Mass General Brigham APOE Study": "Enrolls by genotype; target not stated",
     "Harvard Alzheimer’s Risk Study": "Enrolls by genotype; target not stated",
@@ -963,7 +969,7 @@ drugs = [
         ("Anti-APOE antibodies", "Antibodies against aggregated apoE, such as HAE-4",
          "Lower amyloid plaques in APOE4 mice; not yet in clinical trials as far as published reports show. <a class=\"cite\" href=\"https://doi.org/10.1172/JCI96429\" title=\"Source\" aria-label=\"Source: Source\">↗</a>"),
         ("APOE4 lowering", "Antisense oligonucleotides and gene silencing",
-         "Aim to reduce APOE production; lowering APOE before plaques form reduced amyloid in mice. Preclinical or early development. <a class=\"cite\" href=\"https://doi.org/10.1016/j.neuron.2017.11.014\" title=\"Source\" aria-label=\"Source: Source\">↗</a>"),
+         "Aim to reduce APOE production; lowering APOE before plaques form reduced amyloid in mice. <a class=\"cite\" href=\"https://doi.org/10.1016/j.neuron.2017.11.014\" title=\"Source\" aria-label=\"Source: Source\">↗</a> The first in humans, Roche’s RO7812653, designed to lower ApoE in the brain, began a small Phase 1 trial in early Alzheimer’s in 2026 (<a href=\"https://clinicaltrials.gov/study/NCT07234942\">NCT07234942</a>), open to all genotypes. <a class=\"cite\" href=\"https://www.uclh.nhs.uk/news/first-patient-recruited-phase-i-early-alzheimers-disease-study\" title=\"First patient recruited\" aria-label=\"Source: First patient recruited\">↗</a>"),
         ("APOE2 plus APOE4 silencing", "Gene therapy (for example Lexeo’s LX1020)",
          "Adds protective APOE2 while suppressing APOE4; preclinical. <a class=\"cite\" href=\"https://www.lexeotx.com/programs/cns-programs/\" title=\"Source\" aria-label=\"Source: Source\">↗</a>"),
         ("Gene editing", "CRISPR-based conversion of APOE4",
@@ -1062,6 +1068,7 @@ REFS = {
     "https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi": "Therapeutic Goods Administration. TGA approves registration of lecanemab (LEQEMBI). September 2025.",
     "https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-fda-treatment-early": "Eli Lilly and Company. Lilly’s Kisunla (donanemab-azbt) approved by the FDA for the treatment of early symptomatic Alzheimer’s disease. Press release, July 2024.",
     "https://www.alz.org/news/2026/alzheimers-association-welcomes-fda-approval-leqembi-subcutaneous-starter-dose": "Alzheimer’s Association. Alzheimer’s Association welcomes FDA approval of Leqembi subcutaneous starter dose. July 2026.",
+    "https://www.uclh.nhs.uk/news/first-patient-recruited-phase-i-early-alzheimers-disease-study": "University College London Hospitals. First patient recruited to Phase I early Alzheimer’s disease study. March 2026.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/": "Efficacy and safety of oral valiltramiprosate in APOE4/4 homozygotes with early AD: topline results from the APOLLOE4 Phase 3 trial. 2025.",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12739747/": "Topline results from Phase 1/2 AAV gene therapy (LX1001) in APOE4/4 homozygotes with Alzheimer’s disease. 2025.",
     "https://doi.org/10.1172/JCI96429": "Liao F, et al. Targeting of nonlipidated, aggregated apoE with antibodies inhibits amyloid accumulation. <i>Journal of Clinical Investigation</i> 2018.",
@@ -1118,7 +1125,7 @@ ENTITY_LINKS = [  # term (matched case-insensitively, whole word), internal targ
     ("Generation Study 1", "trials.html#trial-generation-study-1"), ("Generation Study 2", "trials.html#trial-generation-study-2"),
     ("TRAILBLAZER-ALZ 2", "trials.html#trial-trailblazer-alz-2"), ("TRAILBLAZER-ALZ 3", "trials.html#trial-trailblazer-alz-3"),
     ("TRAILBLAZER-ALZ 6", "trials.html#trial-trailblazer-alz-6"), ("AHEAD 3-45", "trials.html#trial-ahead-3-45"),
-    ("Clarity AD", "trials.html#trial-clarity-ad"), ("ORION-E4", "trials.html#trial-orion-e4"), ("PrevenTRON", "trials.html#trial-preventron"), ("APOLLOE4", "trials.html#trial-apolloe4"), ("ALZEVIT", "trials.html#trial-alzevit"), ("A4 Study", "trials.html#trial-a4-study"),
+    ("Clarity AD", "trials.html#trial-clarity-ad"), ("ORION-E4", "trials.html#trial-orion-e4"), ("PrevenTRON", "trials.html#trial-preventron"), ("WellderlyBrain", "trials.html#trial-wellderlybrain"), ("APOLLOE4", "trials.html#trial-apolloe4"), ("ALZEVIT", "trials.html#trial-alzevit"), ("A4 Study", "trials.html#trial-a4-study"),
     ("LX1001", "trials.html#trial-lx1001"), ("HT-4253", "trials.html#trial-ht-4253"),
     ("lecanemab", "drugs.html#drug-lecanemab"), ("donanemab", "drugs.html#drug-donanemab"),
     ("valiltramiprosate", "drugs.html#drug-valiltramiprosate"), ("aducanumab", "drugs.html#drug-aducanumab"),
