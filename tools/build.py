@@ -1144,6 +1144,11 @@ def wrap_cells(html):
     return re.sub(r'(<td data-label="[^"]*"[^>]*>)(.*?)(</td>)', lambda m: m.group(1) + ("<div>" + m.group(2) + "</div>" if not m.group(2).startswith(("<div>", "<span>")) or "</span><" in m.group(2) else m.group(2)) + m.group(3), html, flags=re.S)
 
 
+def root_paths(html):
+    """404.html is served for any missing URL, such as /trials/ or /old/page, so make its own links start at the site root."""
+    return re.sub(r'(href|src)="(?![a-z][a-z0-9+.-]*:|/|#)', r'\1="/', html)
+
+
 def new_tabs(html, own="apoe4.science"):
     """Open links to other sites in a new tab."""
     def fix(m):
@@ -1222,5 +1227,5 @@ ABOUT = head("About", "About this site and its sources",
       </div>
     </section>"""
 OUT.joinpath("about.html").write_text(new_tabs(autolink("about.html", number_refs(shell("about.html", "About", ABOUT)))))
-OUT.joinpath("404.html").write_text(new_tabs(shell("404.html", "Page not found", NOT_FOUND, '\n<meta name="robots" content="noindex">')))
+OUT.joinpath("404.html").write_text(root_paths(new_tabs(shell("404.html", "Page not found", NOT_FOUND, '\n<meta name="robots" content="noindex">'))))
 print("built", len(PAGES), "pages")
