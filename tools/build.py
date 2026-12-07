@@ -175,7 +175,7 @@ def shell(fname, title, body, extra_head=""):
     if fname == "index.html":
         jsonld = ('\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite",'
                   '"name":"APOE4.science","url":"' + SITE + '","description":"' + DESC + '",'
-                  '"maintainer":{"@type":"Person","name":"Mahdi Moqri","honorificSuffix":"PhD","url":"https://www.linkedin.com/in/mahdimo/"}}</script>')
+                  '"maintainer":{"@type":"Person","name":"Mahdi Moqri","honorificSuffix":"PhD","url":"https://www.linkedin.com/in/mahdi-moqri/"}}</script>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -214,7 +214,7 @@ def shell(fname, title, body, extra_head=""):
 {body}
   </main>
   <footer>
-    <span>apoe4.science · Maintained by <a href="https://www.linkedin.com/in/mahdimo/">Mahdi Moqri, PhD</a>, in a personal capacity. An educational resource, not medical advice. Sister site: <a href="https://alzprevent.org">alzprevent.org</a></span>
+    <span>apoe4.science · Maintained by <a href="https://www.linkedin.com/in/mahdi-moqri/">Mahdi Moqri, PhD</a>, in a personal capacity. An educational resource, not medical advice. Sister site: <a href="https://alzprevent.org">alzprevent.org</a></span>
     <span class="updated">Last reviewed {LAST_REVIEWED} · <a href="about.html">About and sources</a> · <a href="https://github.com/Moqri-Lab/APOE4.science/issues">Suggest a correction</a></span>
   </footer>
 </div>
@@ -1210,7 +1210,7 @@ ABOUT = head("About", "About this site and its sources",
     <section>
       <div class="group prose">
         <h2>Who maintains it</h2>
-        <p>APOE4.science is maintained by <a href="https://www.linkedin.com/in/mahdimo/">Mahdi Moqri, PhD</a>, in a personal capacity. It is not an official resource of any employer or institution, and it is not medical advice.</p>
+        <p>APOE4.science is maintained by <a href="https://www.linkedin.com/in/mahdi-moqri/">Mahdi Moqri, PhD</a>, in a personal capacity. It is not an official resource of any employer or institution, and it is not medical advice.</p>
       </div>
       <div class="group prose">
         <h2>How sources are chosen</h2>
