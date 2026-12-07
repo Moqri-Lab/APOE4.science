@@ -5,7 +5,7 @@ Usage, from the repository root:
 
 Writes the HTML pages and style.css into the repository root.
 """
-import pathlib, re, urllib.parse
+import datetime, pathlib, re, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
@@ -214,7 +214,7 @@ def shell(fname, title, body, extra_head=""):
   </main>
   <footer>
     <span>apoe4.science · Maintained by <a href="https://www.linkedin.com/in/mahdimo/">Mahdi Moqri, PhD</a>, in a personal capacity. An educational resource, not medical advice. Sister site: <a href="https://alzprevent.org">alzprevent.org</a></span>
-    <span class="updated">Last reviewed November 2026 · <a href="about.html">About and sources</a> · <a href="https://github.com/Moqri-Lab/APOE4.science/issues">Suggest a correction</a></span>
+    <span class="updated">Last reviewed {LAST_REVIEWED} · <a href="about.html">About and sources</a> · <a href="https://github.com/Moqri-Lab/APOE4.science/issues">Suggest a correction</a></span>
   </footer>
 </div>
 {('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=' + chr(39) + '{"token": "' + CF_ANALYTICS_TOKEN + '"}' + chr(39) + '></script>') if CF_ANALYTICS_TOKEN else ''}
@@ -321,6 +321,10 @@ UPDATES = [  # newest first; the home page shows the latest six
     ("Oct 2026", '<a href="glossary.html">Glossary</a> of genetics, biomarker and trial terms.'),
     ("Oct 2026", 'Site launched.'),
 ]
+
+# The footer date follows the newest update above, so it can't fall behind.
+LAST_REVIEWED = datetime.datetime.strptime(UPDATES[0][0], "%b %Y").strftime("%B %Y")
+
 cards = [
     ("start.html", "Start here", "Just learned you are ε4/ε4? What it means, what it does not, and practical next steps."),
     ("gene.html", "Gene and evidence", "Three forms of APOE, one amino acid apart, and what two copies of ε4 do to timing, amyloid and blood vessels."),
