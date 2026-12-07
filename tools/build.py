@@ -585,7 +585,7 @@ RESOURCES = [
     dict(id="mgbb", name="MGB Biobank", url="https://research.massgeneralbrigham.org/en/researchers-and-collaborators/personalized-medicine/biobank/for-researchers",
          full="Mass General Brigham Biobank",
          host="Mass General Brigham, Boston; established 2009",
-         size='More than 160,000 consented patients<a class="cite" href="https://research.massgeneralbrigham.org/en/researchers-and-collaborators/personalized-medicine/biobank/for-researchers" title="MGB Biobank for researchers" aria-label="Source: MGB Biobank for researchers">↗</a>, with genomic data on more than 65,000 as of 2022<a class="cite" href="https://doi.org/10.3390/jpm12081323" title="Boy et al., J Pers Med 2022" aria-label="Source: Boy et al., J Pers Med 2022">↗</a>',
+         size='More than 160,000 consented patients<a class="cite" href="https://research.massgeneralbrigham.org/en/researchers-and-collaborators/personalized-medicine/biobank/for-researchers" title="MGB Biobank for researchers" aria-label="Source: MGB Biobank for researchers">↗</a>, with genomic data on more than 65,000 as of 2022<a class="cite" href="https://doi.org/10.3390/jpm12081323" title="Boutin et al., J Pers Med 2022" aria-label="Source: Boutin et al., J Pers Med 2022">↗</a>',
          data="Blood and tissue samples linked to electronic health records, curated phenotypes, and genomic, biomarker and survey data",
          apoe="Genotyped participants with years of linked health records. Could support studies that identify and recontact ε4/ε4 carriers, subject to participant consent and IRB approval.",
          access="Sample and data requests through the Biobank team; contact them about eligibility and approvals",
@@ -1088,7 +1088,7 @@ REFS = {
     "https://doi.org/10.1056/NEJMoa2305032": "Sperling RA, et al. Trial of solanezumab in preclinical Alzheimer’s disease. <i>New England Journal of Medicine</i> 2023.",
     "https://www.mediaoffice.abudhabi/en/health/m42s-insights-research-organization-and-solutions-launches-genomics-clinical-trial-to-prevent-alzheimers-disease/": "Abu Dhabi Media Office. M42’s IROS launches genomics clinical trial to prevent Alzheimer’s disease. June 2026.",
     "https://research.massgeneralbrigham.org/en/researchers-and-collaborators/personalized-medicine/biobank/for-researchers": "Mass General Brigham Biobank. For researchers. Website.",
-    "https://doi.org/10.3390/jpm12081323": "Boy C, et al. The evolution of a large biobank at Mass General Brigham. <i>Journal of Personalized Medicine</i> 2022.",
+    "https://doi.org/10.3390/jpm12081323": "Boutin NT, et al. The evolution of a large biobank at Mass General Brigham. <i>Journal of Personalized Medicine</i> 2022.",
 }
 
 CITE_RE = re.compile(r'\s*<a class="cite" href="([^"]+)"[^>]*>↗</a>')
