@@ -304,6 +304,7 @@ def report_link(text):
 
 
 UPDATES = [  # newest first; the home page shows the latest six
+    ("Dec 2026", 'Trials checked again: the <a href="trials.html#trial-apolloe4">APOLLOE4</a> open-label extension was terminated in March 2026; both Mass General Brigham APOE studies close to enrollment on 1 February 2027.'),
     ("Dec 2026", '<a href="trials.html#trial-wellderlybrain">WellderlyBrain</a>, a 1,200-person lifestyle coaching study in ε4 carriers, added to Trials; <a href="drugs.html">Drugs</a>: the first APOE-lowering drug, Roche’s RO7812653, is in a Phase 1 trial.'),
     ("Nov 2026", '<a href="trials.html#trial-preventron">PrevenTRON</a> (trontinemab, 1,600 people) added to Trials; <a href="drugs.html">Drugs</a> updated: lecanemab’s autoinjector can now be used from the start of treatment in the US.'),
     ("Nov 2026", '<a href="trials.html#trial-orion-e4">ORION-E4</a> added: a second Phase 3 trial of oral valiltramiprosate, in about 550 ε4/ε4 adults with mild cognitive impairment.'),
@@ -781,12 +782,12 @@ def pill(kind, text):
 
 trials = [
     ("WellderlyBrain", "Digital lifestyle coaching: 16 virtual sessions with a wellness coach over a year (Scripps Research)", "ε4 carriers aged 60–80 in the US, invited from 23andMe research participants",
-     pill("recruit", "Enrolling by invitation") + " Started August 2026; home finger-prick blood tests at three time points; completion expected August 2028.", "https://clinicaltrials.gov/study/NCT07646054"),
+     pill("recruit", "Enrolling by invitation") + " Started August 2026; home finger-prick blood tests at three time points; primary completion expected August 2028, full completion December 2028.", "https://clinicaltrials.gov/study/NCT07646054"),
     ("ORION-E4", "Valiltramiprosate (ALZ-801), oral (Alzheon)", "ε4/ε4 with mild cognitive impairment (Phase 3)",
      pill("run", "Launched") + " Announced November 2026 to confirm the benefit seen in the MCI subgroup of APOLLOE4: 265 mg twice daily or placebo for 78 weeks, at about 150 sites in about 12 countries. Not yet listed on ClinicalTrials.gov.",
      "https://www.biospace.com/press-releases/alzheon-highlights-orion-e4-phase-3-trial-launch-for-oral-valiltramiprosate-alz-801-and-expansion-of-its-oral-anti-amyloid-aggregation-inhibitor-portfolio-at-ctad-2026-conference-in-boston-november-16-19"),
     ("APOLLOE4", "Valiltramiprosate (ALZ-801), oral (Alzheon)", "ε4/ε4 with early Alzheimer’s (Phase 3)",
-     pill("stop", "Missed primary endpoint") + " Prespecified MCI subgroup favored drug (nominal p-values). ARIA-E about 3% in both arms. In July 2026 the company reported a 53% net reduction in plasma p-tau217 versus placebo in the MCI subgroup. Trial completed; the confirmatory Phase 3, ORION-E4, launched in November 2026. <a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/\" title=\"Topline results\" aria-label=\"Source: Topline results\">↗</a>",
+     pill("stop", "Missed primary endpoint") + " Prespecified MCI subgroup favored drug (nominal p-values). ARIA-E about 3% in both arms. In July 2026 the company reported a 53% net reduction in plasma p-tau217 versus placebo in the MCI subgroup. Trial completed; the confirmatory Phase 3, ORION-E4, launched in November 2026. <a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12726020/\" title=\"Topline results\" aria-label=\"Source: Topline results\">↗</a> Its open-label extension, in which 163 participants took the drug, was terminated in March 2026 for a sponsor business decision. <a class=\"cite\" href=\"https://clinicaltrials.gov/study/NCT06304883\" title=\"Open-label extension (NCT06304883)\" aria-label=\"Source: Open-label extension (NCT06304883)\">↗</a>",
      "https://clinicaltrials.gov/study/NCT04770220"),
     ("Generation Study 1", "Umibecestat (BACE inhibitor) or CAD106 (amyloid vaccine); Novartis and Amgen", "Cognitively unimpaired ε4/ε4, aged 60–75",
      pill("stop", "Stopped 2019") + " Umibecestat arms stopped for mild cognitive worsening, brain volume loss and weight loss; CAD106 arm also halted. In a later analysis, CAD106 produced antibodies in 41 of 42 participants and slowed amyloid build-up versus placebo, with three ARIA cases.",
@@ -816,11 +817,11 @@ trials = [
     ("ALZEVIT", "None; APOE genotyping and digital follow-up (Firalis)", "Adults 45+ in France, all genotypes",
      pill("recruit", "Recruiting") + " Started September 2026. A nationwide, mostly online study led with CHU de Montpellier: aims to genotype up to 50,000 people, then follow a subset of every genotype in detail, building a pool ready for prevention trials. <a class=\"cite\" href=\"https://www.vidal.fr/actualites/38293-lancement-du-recrutement-de-50-000-volontaires-en-france-pour-une-etude-sur-la-prevention-de-la-maladie-d-alzheimer.html\" title=\"Announcement\" aria-label=\"Source: Announcement\">↗</a>", "https://clinicaltrials.gov/study/NCT07679906"),
     ("Mass General Brigham APOE Study", "None; blood samples and short surveys", "Adults 18+ with known APOE genotype",
-     pill("recruit", "Open") + " Looks for early blood and survey signs that predict who is more or less likely to develop memory problems.", "https://rally.massgeneralbrigham.org/study/R45S3lXvFDG"),
+     pill("recruit", "Open") + " Looks for early blood and survey signs that predict who is more or less likely to develop memory problems. Enrollment is expected to close on 1 February 2027.", "https://rally.massgeneralbrigham.org/study/R45S3lXvFDG"),
     ("Harvard Alzheimer’s Risk Study", "None; one extra 10 mL blood sample", "Adults 60+ with known APOE genotype enrolled in the Mass General Brigham APOE Study",
-     pill("recruit", "Open") + " Measures blood phosphorylated tau by APOE genotype to clarify when Alzheimer’s changes begin.", "https://rally.massgeneralbrigham.org/study/FTeDisxU8VR"),
+     pill("recruit", "Open") + " Measures blood phosphorylated tau by APOE genotype to clarify when Alzheimer’s changes begin. Enrollment is expected to close on 1 February 2027.", "https://rally.massgeneralbrigham.org/study/FTeDisxU8VR"),
 ]
-TRIAL_ASOF = {'WellderlyBrain': 'Dec 2026', 'PrevenTRON': 'Nov 2026', 'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Sep 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Oct 2026', 'Harvard Alzheimer’s Risk Study': 'Oct 2026'}
+TRIAL_ASOF = {'WellderlyBrain': 'Dec 2026', 'PrevenTRON': 'Nov 2026', 'ORION-E4': 'Nov 2026', 'APOLLOE4': 'Dec 2026', 'Generation Study 1': 'Dec 2019', 'Generation Study 2': '2019', 'LX1001': 'Jan 2026', 'Clarity AD': 'Dec 2025', 'TRAILBLAZER-ALZ 2': '2023', 'TRAILBLAZER-ALZ 6': '2025', 'A4 Study': '2023', 'AHEAD 3-45': 'Jun 2026', 'TRAILBLAZER-ALZ 3': 'Nov 2026', 'HT-4253': 'Oct 2026', 'ALZEVIT': 'Nov 2026', 'Mass General Brigham APOE Study': 'Dec 2026', 'Harvard Alzheimer’s Risk Study': 'Dec 2026'}
 TRIAL_GROUPS = [  # ordered: ongoing first, then most recent results first
     ("Drug trials run only in ε4 carriers", ["HT-4253", "ORION-E4", "APOLLOE4", "LX1001", "Generation Study 1", "Generation Study 2"]),
     ("Lifestyle studies run only in ε4 carriers", ["WellderlyBrain"]),
@@ -1068,6 +1069,7 @@ REFS = {
     "https://www.alzheimer-europe.org/news/alzheimer-europe-welcomes-news-european-commission-has-authorised-lecanemab-treatment-early": "Alzheimer Europe. European Commission authorises lecanemab for early Alzheimer’s disease. News, April 2025.",
     "https://investor.lilly.com/node/52961": "Eli Lilly and Company. European Commission approves Kisunla (donanemab). Press release, September 2025.",
     "https://clinicaltrials.gov/study/NCT05738486": "TRAILBLAZER-ALZ 6 (donanemab dosing regimens). ClinicalTrials.gov NCT05738486.",
+    "https://clinicaltrials.gov/study/NCT06304883": "Long-term extension of the APOLLOE4 Phase 3 study of ALZ-801 in APOE4/4 early AD. ClinicalTrials.gov NCT06304883.",
     "https://doi.org/10.1002/alz.70062": "Modified titration of donanemab reduces ARIA risk and maintains amyloid reduction (TRAILBLAZER-ALZ 6). <i>Alzheimer’s &amp; Dementia</i> 2025.",
     "https://www.vidal.fr/actualites/38293-lancement-du-recrutement-de-50-000-volontaires-en-france-pour-une-etude-sur-la-prevention-de-la-maladie-d-alzheimer.html": "VIDAL. Lancement du recrutement de 50 000 volontaires en France pour une étude sur la prévention de la maladie d’Alzheimer (ALZEVIT). 2026.",
     "https://www.tga.gov.au/news/news-articles/tga-approves-registration-lecanemab-leqembi": "Therapeutic Goods Administration. TGA approves registration of lecanemab (LEQEMBI). September 2025.",
