@@ -182,7 +182,6 @@ def shell(fname, title, body, extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{doc_title}</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{DESC}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#b0234f">
