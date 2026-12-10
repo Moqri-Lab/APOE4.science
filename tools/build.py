@@ -9,7 +9,7 @@ import datetime, pathlib, re, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
-BASE_CSS = (HERE / "base.css").read_text()
+BASE_CSS = (HERE / "base.css").read_text(encoding="utf-8")
 
 EXTRA_CSS = """
 nav a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--e4);text-decoration-thickness:2px;text-underline-offset:6px}
@@ -408,7 +408,7 @@ def forest_figure():
     """Belloy et al. 2023, Table 1: odds of Alzheimer's by APOE genotype, group and sex."""
     src = OUT / "data" / "belloy-2023-table1.csv"
     rows = []
-    for r in _csv.DictReader(src.open()):
+    for r in _csv.DictReader(src.open(encoding="utf-8")):
         ref = r["ci_low"] == ""
         rows.append(dict(sex=r["sex"], genotype=r["genotype"], group=r["group"], carriers=int(r["carriers"]),
                          **({"or": 1.0, "lo": 1.0, "hi": 1.0} if ref else
@@ -420,7 +420,7 @@ def forest_figure():
                groups=["White", "Black", "Hispanic"], domain=[0.015, 25],
                ticks=[0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8, 16], ticksNarrow=[0.05, 0.25, 1, 4, 16], rows=rows)
     (OUT / "figs").mkdir(exist_ok=True)
-    (OUT / "figs" / "belloy-2023.js").write_text("window.FOREST = " + _json.dumps(cfg, ensure_ascii=False) + ";\n")
+    (OUT / "figs" / "belloy-2023.js").write_text("window.FOREST = " + _json.dumps(cfg, ensure_ascii=False) + ";\n", encoding="utf-8")
     _shutil.copy(HERE / "figs" / "forest.js", OUT / "figs" / "forest.js")
     by = {(r["genotype"], r["group"]): r for r in rows if r["sex"] == "All"}
     cell = lambda gt, g: "1 (reference)" if gt == "ε3/ε3" else f'{by[(gt, g)]["or"]:.2f} ({by[(gt, g)]["lo"]:.2f}–{by[(gt, g)]["hi"]:.2f})'
@@ -1123,7 +1123,7 @@ def number_refs(html):
     return html.replace("\n  </main>", "\n" + section + "  </main>", 1)
 
 
-OUT.joinpath("style.css").write_text(BASE_CSS.strip() + "\n" + EXTRA_CSS)
+OUT.joinpath("style.css").write_text(BASE_CSS.strip() + "\n" + EXTRA_CSS, encoding="utf-8")
 ENTITY_LINKS = [  # term (matched case-insensitively, whole word), internal target
     ("Mass General Brigham APOE Study", "trials.html#" + trial_id("Mass General Brigham APOE Study")),
     ("Harvard Alzheimer’s Risk Study", "trials.html#" + trial_id("Harvard Alzheimer’s Risk Study")),
@@ -1191,7 +1191,7 @@ def autolink(fname, html):
 
 
 for fname, label, title in PAGES:
-    OUT.joinpath(fname).write_text(new_tabs(wrap_cells(autolink(fname, number_refs(shell(fname, title, pages[fname]))))))
+    OUT.joinpath(fname).write_text(new_tabs(wrap_cells(autolink(fname, number_refs(shell(fname, title, pages[fname]))))), encoding="utf-8")
 
 NOT_FOUND = head("Page not found", "This page doesn’t exist",
     "It may have moved when the site was reorganized.") + """
@@ -1200,7 +1200,7 @@ NOT_FOUND = head("Page not found", "This page doesn’t exist",
         <p>Try the <a href="index.html">home page</a>, or go straight to <a href="gene.html">Gene and evidence</a>, <a href="drugs.html">Drugs</a>, <a href="trials.html">Trials</a>, <a href="resources.html">Resources</a> or <a href="papers.html">Papers</a>.</p>
       </div>
     </section>"""
-OUT.joinpath("robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+OUT.joinpath("robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 OUT.joinpath("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{'' if f == 'index.html' else f}</loc></url>\n" for f, _, _ in PAGES)
     + f"  <url><loc>{SITE}about.html</loc></url>\n</urlset>\n")
@@ -1226,6 +1226,6 @@ ABOUT = head("About", "About this site and its sources",
         <p>Found an error or a missing study? <a href="https://github.com/Moqri-Lab/APOE4.science/issues">Suggest a correction</a> on GitHub, where the full source and change history are public. For research updates, subscribe to the <a href="newsletter.html">newsletter</a>.</p>
       </div>
     </section>"""
-OUT.joinpath("about.html").write_text(new_tabs(autolink("about.html", number_refs(shell("about.html", "About", ABOUT)))))
-OUT.joinpath("404.html").write_text(new_tabs(shell("404.html", "Page not found", NOT_FOUND, '\n<meta name="robots" content="noindex">')))
+OUT.joinpath("about.html").write_text(new_tabs(autolink("about.html", number_refs(shell("about.html", "About", ABOUT)))), encoding="utf-8")
+OUT.joinpath("404.html").write_text(new_tabs(shell("404.html", "Page not found", NOT_FOUND, '\n<meta name="robots" content="noindex">')), encoding="utf-8")
 print("built", len(PAGES), "pages")
