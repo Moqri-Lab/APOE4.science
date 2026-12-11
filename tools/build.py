@@ -5,7 +5,7 @@ Usage, from the repository root:
 
 Writes the HTML pages and style.css into the repository root.
 """
-import datetime, pathlib, re, urllib.parse
+import datetime, html as _html, pathlib, re, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
@@ -337,7 +337,7 @@ cards = [
 pages["index.html"] = f"""    <div class="hero">
       <div>
         <p class="label">A community resource</p>
-        <h1 style="margin-top:14px">Two copies of APOE4: <em>about 15×</em> the risk of Alzheimer’s.</h1>
+        <h1 style="margin-top:14px">Two copies of APOE4: <em>about 15×</em> the odds of Alzheimer’s.</h1>
         <p class="lede">About 15 times the odds of Alzheimer’s compared with ε3/ε3, in people of European ancestry (<a href="https://doi.org/10.1001/jama.1997.03550160069041">Farrer, <i>JAMA</i> 1997</a>). Average age at first symptoms is 65 (<a href="https://doi.org/10.1038/s41591-024-02931-w">Fortea, <i>Nature Medicine</i> 2024</a>). Evidence, data, papers, trials and drugs on ε4/ε4, in one place.</p>
       </div>
       <div class="geno" aria-label="Genotype epsilon 4 slash epsilon 4">ε4/ε4<small><a href="https://www.eurekalert.org/news-releases/1043340">About 2–3% of people</a></small></div>
@@ -1109,7 +1109,10 @@ def number_refs(html):
     html = re.sub(r'</sup>\s*<sup class="ref">', '<span aria-hidden="true">,</span>', html)
     if not order:
         return html
-    items = "\n".join(f'        <li id="ref-{i}">{REFS[u]} <a href="{u}">Link</a></li>' for i, u in enumerate(order, 1))
+    def _label(u, i):
+        plain = _html.escape(_html.unescape(re.sub(r"<[^>]+>", "", REFS[u])), quote=True)
+        return f"Open source {i}: {plain}"
+    items = "\n".join(f'        <li id="ref-{i}">{REFS[u]} <a href="{u}" aria-label="{_label(u, i)}">Link</a></li>' for i, u in enumerate(order, 1))
     section = f"""    <section id="references">
       <div class="sec-head">
         <p class="label">Sources</p>
