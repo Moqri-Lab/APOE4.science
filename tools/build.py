@@ -5,7 +5,7 @@ Usage, from the repository root:
 
 Writes the HTML pages and style.css into the repository root.
 """
-import datetime, pathlib, re, urllib.parse
+import datetime, html as _html, pathlib, re, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
@@ -337,7 +337,7 @@ cards = [
 pages["index.html"] = f"""    <div class="hero">
       <div>
         <p class="label">A community resource</p>
-        <h1 style="margin-top:14px">Two copies of APOE4: <em>about 15×</em> the risk of Alzheimer’s.</h1>
+        <h1 style="margin-top:14px">Two copies of APOE4: <em>about 15×</em> the odds of Alzheimer’s.</h1>
         <p class="lede">About 15 times the odds of Alzheimer’s compared with ε3/ε3, in people of European ancestry (<a href="https://doi.org/10.1001/jama.1997.03550160069041">Farrer, <i>JAMA</i> 1997</a>). Average age at first symptoms is 65 (<a href="https://doi.org/10.1038/s41591-024-02931-w">Fortea, <i>Nature Medicine</i> 2024</a>). Evidence, data, papers, trials and drugs on ε4/ε4, in one place.</p>
       </div>
       <div class="geno" aria-label="Genotype epsilon 4 slash epsilon 4">ε4/ε4<small><a href="https://www.eurekalert.org/news-releases/1043340">About 2–3% of people</a></small></div>
@@ -384,13 +384,13 @@ pages["start.html"] = head("Start here", "If you have just learned you are ε4/�
         <ul class="measures">
           <li><b>It is not a diagnosis.</b> Brain changes can be present for years before any symptoms, and not everyone develops dementia. One study estimated lifetime risk by age 85 at about 51% for ε4/ε4 men and 60% for women, versus 11–14% overall{cite("https://doi.org/10.1038/mp.2011.52", "Genin et al., <i>Molecular Psychiatry</i> 2011")}.</li>
           <li><b>Risk differs between people.</b> It varies with age, sex and ancestry{cite("https://doi.org/10.1001/jamaneurol.2023.3599", "Belloy et al., <i>JAMA Neurology</i> 2023")}, and rare protective variants can offset ε4{cite("https://doi.org/10.1001/jamaneurol.2022.1166", "Le Guen et al., <i>JAMA Neurology</i> 2022")}.</li>
-          <li><b>Your relatives’ risk is not the same as yours.</b> Each of your children inherits one of your two ε4 copies, so each is at least an ε4 carrier; what they inherit from their other parent also matters.</li>
+          <li><b>Your relatives’ risk is not the same as yours.</b> Each of your children inherits one of your two ε4 copies, so each is at least an ε4 carrier; what they inherit from their other parent also matters. Both of your parents carry at least one ε4. Each full sibling has at least a 1-in-4 chance of also being ε4/ε4 and at least a 3-in-4 chance of carrying one ε4, and more if a parent is ε4/ε4.</li>
         </ul>
       </div>
       <div class="group prose">
         <h2>Practical next steps</h2>
         <ul class="measures">
-          <li><b>Talk to a genetic counselor.</b> They can explain your result, what it means for family members, and whether further testing makes sense. Search the {src("https://findageneticcounselor.nsgc.org/", "National Society of Genetic Counselors directory")}.</li>
+          <li><b>Talk to a genetic counselor.</b> They can explain your result, what it means for family members, and whether further testing makes sense. If your result came from a consumer test or a third-party tool that reads raw DNA data, ask about confirming it with a clinical test before making treatment decisions. Search the {src("https://findageneticcounselor.nsgc.org/", "National Society of Genetic Counselors directory")}.</li>
           <li><b>Tell your doctors before any anti-amyloid treatment.</b> ε4/ε4 carries the highest risk of brain swelling and bleeding (ARIA) with lecanemab and donanemab. US labels advise APOE testing before treatment{cite("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975", "Leqembi label")}, and in the EU these drugs are not approved for ε4 homozygotes. See <a href="drugs.html">Drugs</a>.</li>
           <li><b>Work on the risk factors you can change.</b> The 2024 Lancet Commission estimated that nearly half of dementia cases are linked to 14 modifiable factors, including high blood pressure, hearing loss, high LDL cholesterol, physical inactivity, smoking, diabetes and social isolation{cite("https://doi.org/10.1016/S0140-6736(24)01296-0", "Livingston et al., <i>Lancet</i> 2024")}. These estimates are for the general population; how much they shift risk specifically in ε4/ε4 is less certain. Our sister site <a href="https://alzprevent.org/risk.html">alzprevent.org</a> covers each factor and what can help.</li>
           <li><b>Consider research.</b> Some trials enroll only ε4 carriers. See <a href="trials.html">Trials</a>, or the Alzheimer’s Association’s free {src("https://www.alz.org/alzheimers-dementia/research_progress/clinical-trials/trialmatch", "TrialMatch")} service. {src("https://www.endalznow.org/genematch", "GeneMatch")}, run by Banner Alzheimer’s Institute, matches adults aged 55–75 without dementia to studies by APOE genotype using a cheek swab; it does not tell you your result.</li>
@@ -798,7 +798,7 @@ trials = [
      pill("done", "Completed") + " Four dose cohorts. Rising APOE2 in spinal fluid, tau PET reduction in 5 of 6 evaluated, no ARIA. FDA Fast Track. Small, open-label.<a class=\"cite\" href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12739747/\" title=\"Topline results\" aria-label=\"Source: Topline results\">↗</a>",
      "https://clinicaltrials.gov/study/NCT03634007"),
     ("Clarity AD", "Lecanemab (Eisai)", "Early Alzheimer’s, all genotypes (Phase 3)",
-     pill("done", "Positive") + " Slowed decline. Symptomatic ARIA-E in 9% of ε4/ε4 versus 2% of heterozygotes and 1% of non-carriers; severe ARIA-E in 5% of ε4/ε4. Any ARIA in 45% of ε4/ε4 on lecanemab versus 22% on placebo (heterozygotes 19% vs 9%; non-carriers 13% vs 4%). <a class=\"cite\" href=\"https://doi.org/10.1056/NEJMoa2212948\" title=\"Results\" aria-label=\"Source: Results\">↗</a><a class=\"cite\" href=\"https://media-us.eisai.com/2025-12-03-Eisai-Presents-New-Data-on-the-Continued-and-Expanding-Benefit-of-LEQEMBI-R-lecanemab-irmb-Maintenance-Treatment-in-Early-Alzheimers-Disease-at-the-Clinical-Trials-on-Alzheimers-Disease-CTAD-Conference-2025\" title=\"Eisai CTAD 2025\" aria-label=\"Source: Eisai CTAD 2025\">↗</a>", "https://clinicaltrials.gov/study/NCT03887455"),
+     pill("done", "Positive") + " Slowed decline. Symptomatic ARIA-E in 9% of ε4/ε4 versus 2% of heterozygotes and 1% of non-carriers; severe ARIA-E in 5% of ε4/ε4. Any ARIA in 45% of ε4/ε4 on lecanemab versus 22% on placebo (heterozygotes 19% vs 9%; non-carriers 13% vs 4%). <a class=\"cite\" href=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975\" title=\"LEQEMBI US label\" aria-label=\"Source: LEQEMBI US label\">↗</a><a class=\"cite\" href=\"https://doi.org/10.1056/NEJMoa2212948\" title=\"Results\" aria-label=\"Source: Results\">↗</a><a class=\"cite\" href=\"https://media-us.eisai.com/2025-12-03-Eisai-Presents-New-Data-on-the-Continued-and-Expanding-Benefit-of-LEQEMBI-R-lecanemab-irmb-Maintenance-Treatment-in-Early-Alzheimers-Disease-at-the-Clinical-Trials-on-Alzheimers-Disease-CTAD-Conference-2025\" title=\"Eisai CTAD 2025\" aria-label=\"Source: Eisai CTAD 2025\">↗</a>", "https://clinicaltrials.gov/study/NCT03887455"),
     ("TRAILBLAZER-ALZ 2", "Donanemab (Eli Lilly)", "Early Alzheimer’s, all genotypes (Phase 3)",
      pill("done", "Positive") + " Slowed decline. ARIA-E in 40.6% of ε4/ε4, 22.8% of heterozygotes and 15.7% of non-carriers on donanemab. <a class=\"cite\" href=\"https://doi.org/10.1001/jama.2023.13239\" title=\"Results\" aria-label=\"Source: Results\">↗</a>", "https://clinicaltrials.gov/study/NCT04437511"),
     ("TRAILBLAZER-ALZ 6", "Donanemab, modified dose titration (Eli Lilly)", "Early Alzheimer’s (Phase 3b)",
@@ -859,8 +859,8 @@ TRIAL_E44 = {
     "Generation Study 2": "Some (count not reported)",
     "HT-4253": "Not reported (enrolls ε4 carriers)",
     "Clarity AD": "About 16%; 141 on lecanemab",
-    "TRAILBLAZER-ALZ 2": "Not reported",
-    "TRAILBLAZER-ALZ 6": "Not reported",
+    "TRAILBLAZER-ALZ 2": "About 17%; 143 on donanemab, 146 on placebo",
+    "TRAILBLAZER-ALZ 6": "About 10%; 85 across four dosing arms",
     "TRAILBLAZER-ALZ 3": "Not reported",
     "PrevenTRON": "Not yet reported",
     "AHEAD 3-45": "Not reported",
@@ -1109,7 +1109,10 @@ def number_refs(html):
     html = re.sub(r'</sup>\s*<sup class="ref">', '<span aria-hidden="true">,</span>', html)
     if not order:
         return html
-    items = "\n".join(f'        <li id="ref-{i}">{REFS[u]} <a href="{u}">Link</a></li>' for i, u in enumerate(order, 1))
+    def _label(u, i):
+        plain = _html.escape(_html.unescape(re.sub(r"<[^>]+>", "", REFS[u])), quote=True)
+        return f"Open source {i}: {plain}"
+    items = "\n".join(f'        <li id="ref-{i}">{REFS[u]} <a href="{u}" aria-label="{_label(u, i)}">Link</a></li>' for i, u in enumerate(order, 1))
     section = f"""    <section id="references">
       <div class="sec-head">
         <p class="label">Sources</p>
