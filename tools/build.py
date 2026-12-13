@@ -166,10 +166,10 @@ DESC = "A community resource on APOE ε4 homozygosity: evidence, data, trials an
 
 
 def shell(fname, title, body, extra_head=""):
-    nav = "\n".join(
-        f'      <a href="{f}"{" aria-current=\"page\"" if f == fname else ""}>{label}</a>'
-        for f, label, _ in PAGES
-    )
+    def nav_link(f, label):
+        current = ' aria-current="page"' if f == fname else ""
+        return f'      <a href="{f}"{current}>{label}</a>'
+    nav = "\n".join(nav_link(f, label) for f, label, _ in PAGES)
     doc_title = "APOE4.science" if fname == "index.html" else f"{title} · APOE4.science"
     jsonld = ""
     if fname == "index.html":
