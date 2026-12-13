@@ -427,7 +427,7 @@ def forest_figure():
     fallback = "".join(f'<tr><td data-label="Genotype">{gt}</td>' + "".join(f'<td data-label="{g}" class="num">{cell(gt, g)}</td>' for g in cfg["groups"]) + "</tr>" for gt in cfg["genotypes"])
     return f"""      <div class="group" style="margin-top:40px">
         <h2>Risk by genotype and ancestry</h2>
-        <p class="note" style="margin-top:0">{cfg["title"]}, in White, Black and Hispanic participants (68,756 people in total, including East Asian cohorts). Each ε4 copy raises risk in every group, but by different amounts. Hover or tab to a point for exact values; switch to women or men, or to the table.</p>
+        <p class="note" style="margin-top:0">{cfg["title"]}, in White, Black and Hispanic participants (46,904 people; the paper also covers 21,852 East Asian participants, discussed below). Each ε4 copy raises risk in every group, but by different amounts. Hover or tab to a point for exact values; switch to women or men, or to the table.</p>
         <div class="fp" id="fig-belloy">
           <noscript>
           <div class="alleles" role="region" aria-label="{cfg["title"]}" tabindex="0"><table class="data"><thead><tr><th>Genotype</th>{"".join(f"<th>{g}</th>" for g in cfg["groups"])}</tr></thead><tbody>{fallback}</tbody></table></div>
